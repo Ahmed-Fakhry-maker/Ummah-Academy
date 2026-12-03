@@ -548,22 +548,27 @@ svg {
   left: -36px;
   opacity: 0.55;
 }
+.hero-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
 .floating-note {
-  position: absolute;
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 84px;
+  padding: 14px 12px;
   gap: 10px;
+  text-align: start;
   background: #fffffff5;
   box-shadow: 0 12px 40px #273c2812;
   border: 1px solid #e4e7da;
   border-radius: 9px;
   z-index: 2;
   backdrop-filter: blur(10px);
-}
-.note-top {
-  right: -18px;
-  top: 92px;
-  padding: 13px 15px;
 }
 .note-icon {
   width: 41px;
@@ -578,7 +583,9 @@ svg {
 .floating-note > div {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 4px;
+  line-height: 1.7;
 }
 .floating-note strong {
   font-size: 0.75rem;
@@ -588,34 +595,9 @@ svg {
   font-size: 0.625rem;
   color: #7b8275;
 }
-.note-bottom {
-  /* Keep the credential card below the photo and its service caption. */
-  position: static;
-  width: fit-content;
-  max-width: 100%;
-  margin: 16px auto 0;
-  padding: 14px 16px;
-  gap: 12px;
-}
 .gold-icon {
   background: #f7f1e2;
   color: #a68141;
-}
-.note-spark {
-  color: #b1955c;
-  font-size: 25px;
-  margin-right: 12px;
-}
-.art-caption {
-  position: absolute;
-  bottom: 0;
-  inset-inline: 0;
-  text-align: center;
-  font:
-    8px Arial,
-    sans-serif;
-  letter-spacing: 2.7px;
-  color: #8b957e;
 }
 .values-strip {
   background: #e9eee1;
@@ -932,15 +914,6 @@ svg {
 }
 .about-calligraphy > span {
   color: #a38a56;
-}
-.about-visual-footer {
-  position: absolute;
-  bottom: 31px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.75rem;
-  color: #608153;
 }
 .about-label {
   position: absolute;
@@ -1967,9 +1940,6 @@ svg {
   .arch-photo {
     height: 440px;
   }
-  .note-top {
-    right: -21px;
-  }
   .program-grid {
     gap: 15px;
   }
@@ -2042,11 +2012,6 @@ svg {
   .arch-photo {
     height: 420px;
   }
-  .note-top {
-    padding: 11px;
-    right: -30px;
-    top: 100px;
-  }
   .note-icon {
     width: 35px;
     height: 35px;
@@ -2056,12 +2021,6 @@ svg {
   }
   .floating-note > div > span {
     font-size: 0.5625rem;
-  }
-  .note-bottom {
-    padding: 12px;
-  }
-  .note-spark {
-    display: none;
   }
   .photo-caption > span {
     font-size: 1.5rem;
@@ -2311,14 +2270,6 @@ svg {
     left: -15px;
     top: -15px;
   }
-  .note-top {
-    right: -2px;
-    top: 85px;
-    padding: 11px;
-  }
-  .note-bottom {
-    padding: 12px;
-  }
   .floating-note strong {
     font-size: 0.6875rem;
   }
@@ -2333,10 +2284,6 @@ svg {
   }
   .photo-caption p {
     font-size: 0.625rem;
-  }
-  .art-caption {
-    font-size: 7px;
-    letter-spacing: 1.9px;
   }
   .values-inner {
     grid-template-columns: 1fr 1fr;
@@ -2478,10 +2425,6 @@ svg {
   .about-calligraphy {
     font-size: 2.9rem;
     padding-bottom: 29px;
-  }
-  .about-visual-footer {
-    bottom: 25px;
-    font-size: 0.6875rem;
   }
   .about-label {
     right: 0;
@@ -2756,9 +2699,6 @@ svg {
   .arch-photo {
     height: 335px;
   }
-  .note-top {
-    right: -5px;
-  }
   .program-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -2895,7 +2835,6 @@ svg {
 .hero-footnote > div > span,
 .floating-note > div > span,
 .photo-caption p,
-.about-visual-footer,
 .footer-bottom,
 .detail-info {
   font-size: 0.75rem;

@@ -240,30 +240,28 @@ export default function App() {
                   </div>
                 </div>
               </div>
-              <div className="floating-note note-top">
-                <span className="note-icon">
-                  <MonitorPlay size={23} strokeWidth={1.5} />
-                </span>
-                <div>
-                  <strong>{content.hero.highlights[0].label}</strong>
-                  <span lang="en" dir="ltr">
-                    {content.hero.englishEyebrow}
+              <div className="hero-notes">
+                <div className="floating-note">
+                  <span className="note-icon">
+                    <MonitorPlay size={23} strokeWidth={1.5} />
                   </span>
+                  <div>
+                    <strong>{content.hero.highlights[0].label}</strong>
+                    <span lang="en" dir="ltr">
+                      {content.hero.englishEyebrow}
+                    </span>
+                  </div>
+                </div>
+                <div className="floating-note">
+                  <span className="note-icon gold-icon">
+                    <GraduationCap size={25} strokeWidth={1.5} />
+                  </span>
+                  <div>
+                    <strong>{content.hero.highlights[1].value}</strong>
+                    <span>{content.hero.highlights[1].label}</span>
+                  </div>
                 </div>
               </div>
-              <div className="floating-note note-bottom">
-                <span className="note-icon gold-icon">
-                  <GraduationCap size={25} strokeWidth={1.5} />
-                </span>
-                <div>
-                  <strong>{content.hero.highlights[1].value}</strong>
-                  <span>{content.hero.highlights[1].label}</span>
-                </div>
-                <span className="note-spark">✦</span>
-              </div>
-              <span className="art-caption" lang="en" dir="ltr">
-                {content.brand.english}
-              </span>
             </div>
           </div>
         </section>
@@ -389,10 +387,6 @@ export default function App() {
                 <span className="about-calligraphy"> {t("عِلْمٌ")} <br />
                   <span>{t("يُزْهِرُ")}</span>
                   <br /> {t("فِي القَلْبِ")} </span>
-                <div className="about-visual-footer">
-                  <Leaf size={18} />
-                  <span>{content.brand.arabic}</span>
-                </div>
               </div>
               <div className="about-label">
                 <BookOpen size={22} />
