@@ -114,8 +114,10 @@ export default function App() {
               href={FACEBOOK_URL}
               target="_blank"
               rel="noreferrer"
+              aria-label={t("صفحة أكاديمية أمة على فيسبوك")}
+              title={content.facebook.mobile}
             >
-              <Facebook size={16} /> {content.facebook.header}
+              <Facebook size={22} fill="currentColor" strokeWidth={0} aria-hidden="true" />
             </a>
             <button
               className="button button-primary header-cta"

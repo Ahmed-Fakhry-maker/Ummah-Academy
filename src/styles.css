@@ -325,10 +325,20 @@ svg {
 .header-note {
   display: flex;
   align-items: center;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  white-space: nowrap;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #edf1e8;
+  color: var(--green);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.header-note:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fcfcf8;
 }
 .header-cta {
   font-size: 0.8125rem;
@@ -1947,9 +1957,6 @@ svg {
   .desktop-nav {
     gap: 18px;
   }
-  .header-note {
-    display: none;
-  }
   .hero-grid {
     gap: 50px;
   }
@@ -3217,11 +3224,6 @@ svg {
   }
   .desktop-nav {
     gap: 20px;
-  }
-}
-@media (min-width: 1080px) and (max-width: 1350px) {
-  .header-note {
-    display: none;
   }
 }
 @media (max-width: 767px) {
