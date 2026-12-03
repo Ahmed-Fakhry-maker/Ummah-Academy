@@ -3243,21 +3243,18 @@ svg {
 :is(.program-ijazah, .program-islamic) .card-ornament {
   --ornament-direction: reverse;
 }
-.program-ijazah .card-ornament {
-  left: auto;
-  right: -34px;
-  top: -58px;
+/* Explicit four-corner placement, stable across languages and audience filters. */
+.card-ornament-quran {
+  inset: -48px auto auto -48px;
 }
-.program-arabic .card-ornament {
-  left: auto;
-  right: -48px;
-  top: auto;
-  bottom: -65px;
+.card-ornament-ijazah {
+  inset: -48px -36px auto auto;
 }
-.program-islamic .card-ornament {
-  top: auto;
-  bottom: -38px;
-  left: -62px;
+.card-ornament-arabic {
+  inset: auto -36px -36px auto;
+}
+.card-ornament-islamic {
+  inset: auto auto -36px -48px;
 }
 html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .ornament-motion {
   animation-play-state: running;

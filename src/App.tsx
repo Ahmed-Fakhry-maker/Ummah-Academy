@@ -226,7 +226,6 @@ export default function App() {
               </div>
             </div>
             <div className="hero-art">
-              <Ornament className="hero-ornament" />
               <div className="arch-frame">
                 <div className="arch-photo">
                   <img
@@ -342,7 +341,7 @@ export default function App() {
                       key={program.id}
                     >
                       <div className="program-card-art">
-                        <Ornament className="card-ornament" />
+                        <Ornament className={`card-ornament card-ornament-${program.id}`} />
                         <div className="program-icon">
                           {program.id === "arabic" ? (
                             <span className="arabic-letter">ض</span>
@@ -662,7 +661,6 @@ export default function App() {
         >
           <div className="container">
             <div className="community-banner">
-              <Ornament className="community-ornament" />
               <div>
                 <span className="eyebrow">{navigation[3].label}</span>
                 <h2 id="community-heading">{content.brand.arabic}</h2>
