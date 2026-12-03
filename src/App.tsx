@@ -335,6 +335,7 @@ export default function App() {
                   const Icon = programIcons[program.id];
                   return (
                     <article
+                      id={`program-${program.id}`}
                       className={`program-card program-${program.id}`}
                       key={program.id}
                     >
@@ -355,6 +356,12 @@ export default function App() {
                         </span>
                         <h3>{program.title}</h3>
                         <p>{program.description}</p>
+                        <details>
+                          <summary>{program.title}</summary>
+                          <ul>
+                            {program.topics.map((topic) => <li key={topic}>{topic}</li>)}
+                          </ul>
+                        </details>
                         <button
                           className="program-link"
                           onClick={() => book(program.id)}

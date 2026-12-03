@@ -138,7 +138,7 @@ export function PricingCard({
   const { language, t, lessonCount } = useLanguage();
   return (
     <article
-      className={`pricing-card ${plan.featured ? "pricing-card-featured" : ""}`}
+      className="pricing-card"
       aria-labelledby={`plan-${plan.id}`}
     >
       <div className="pricing-card-top">
@@ -153,8 +153,11 @@ export function PricingCard({
       <p className="pricing-description">{plan.description}</p>
       <div
         className="pricing-price"
-        aria-label={language === "en" ? `${plan.monthlyPrice} US dollars per month` : `${plan.monthlyPrice} دولارًا أمريكيًا شهريًا`}
+        aria-label={language === "en"
+          ? `Originally ${plan.lessons * ORIGINAL_LESSON_PRICE}, now ${plan.monthlyPrice} US dollars per month`
+          : `قبل الخصم ${plan.lessons * ORIGINAL_LESSON_PRICE}، بعد الخصم ${plan.monthlyPrice} دولارًا أمريكيًا شهريًا`}
       >
+        <s dir="ltr">{plan.lessons * ORIGINAL_LESSON_PRICE}</s>
         <strong dir="ltr">{plan.monthlyPrice}</strong>
         <span>
           <bdi lang="en" dir="ltr">
@@ -181,9 +184,7 @@ export function PricingCard({
         </li>
         {plan.features.map((feature) => (
           <li key={feature.text}>
-            <span
-              className={`pricing-check ${feature.accent ? "pricing-check-gold" : ""}`}
-            >
+            <span className="pricing-check">
               <Check size={13} strokeWidth={2.8} />
             </span>
             <span>{feature.text}</span>
@@ -194,7 +195,7 @@ export function PricingCard({
         className="button button-primary full-width pricing-cta"
         onClick={() => onBook(plan)}
       >
-        {plan.button}
+        {t("احجز حصة مجانية")}
       </button>
     </article>
   );

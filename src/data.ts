@@ -13,10 +13,15 @@ export type PricingPlan = {
   monthlyPrice: number;
   duration: number;
   description: string;
-  features: { text: string; accent?: boolean }[];
-  button: string;
-  featured?: boolean;
+  features: { text: string }[];
 };
+
+const sharedPlanDescription = "حصص فردية مباشرة مع معلمك";
+const sharedPlanFeatures = [
+  { text: "معلمون ومعلمات مجازون يتحدثون الإنجليزية" },
+  { text: "مسار مخصص لمستواك وهدفك" },
+  { text: "تقرير متابعة شهري ومرونة في المواعيد" },
+];
 
 // Monthly packages supplied in the user's reference cards. Prices apply to
 // 30-minute lessons; longer custom lessons are quoted separately.
@@ -28,12 +33,8 @@ export const pricingPlans: PricingPlan[] = [
     lessons: 4,
     monthlyPrice: 4 * LESSON_PRICE,
     duration: 30,
-    description: "مناسبة للجدول المزدحم والمراجعة الأسبوعية",
-    features: [
-      { text: "معلمون ومعلمات مجازون يتحدثون الإنجليزية" },
-      { text: "تقرير متابعة شهري ومرونة في المواعيد" },
-    ],
-    button: "ابدأ بحصة مجانية ثم اشترك",
+    description: sharedPlanDescription,
+    features: sharedPlanFeatures,
   },
   {
     id: "balanced",
@@ -42,14 +43,8 @@ export const pricingPlans: PricingPlan[] = [
     lessons: 8,
     monthlyPrice: 8 * LESSON_PRICE,
     duration: 30,
-    description: "الخيار المثالي للتقدم المنتظم في الحفظ والتجويد",
-    features: [
-      { text: "تأسيس القراءة العربية والتجويد من الصفر" },
-      { text: "تقارير تقييم دورية وشهادات اجتياز" },
-      { text: "إمكانية تعويض الحصص المعتذر عنها", accent: true },
-    ],
-    button: "احجز حصتك التجريبية لهذه الباقة",
-    featured: true,
+    description: sharedPlanDescription,
+    features: sharedPlanFeatures,
   },
   {
     id: "intensive",
@@ -58,12 +53,8 @@ export const pricingPlans: PricingPlan[] = [
     lessons: 12,
     monthlyPrice: 12 * LESSON_PRICE,
     duration: 30,
-    description: "لإنجاز أسرع في ختم القرآن وتعلم اللغة العربية",
-    features: [
-      { text: "خطة حفظ ومراجعة تراكمية مخصصة" },
-      { text: "تأهيل متكامل لنيل الإجازة بالسند المتصل" },
-    ],
-    button: "ابدأ بحصة مجانية ثم اشترك",
+    description: sharedPlanDescription,
+    features: sharedPlanFeatures,
   },
 ];
 export const lessonCount = (count: number) =>

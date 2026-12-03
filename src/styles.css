@@ -1248,12 +1248,6 @@ svg {
   border-color: var(--pricing-border);
   box-shadow: 0 12px 32px #294c2910;
 }
-.pricing-card-featured {
-  border: 2px solid var(--pricing-border);
-  padding: 29px 26px 27px;
-  background: #fff;
-  box-shadow: 0 12px 38px #294c2910;
-}
 .pricing-card-top {
   display: flex;
   align-items: center;
@@ -1270,21 +1264,10 @@ svg {
   font-weight: 700;
   line-height: 1.8;
 }
-.pricing-card-featured .pricing-plan-name {
-  background: var(--green);
-  color: #fff;
-}
-.pricing-card:last-child .pricing-plan-name {
-  background: #f5efde;
-  color: #967329;
-}
 .pricing-schedule {
   color: #76816d;
   font-size: 0.8125rem;
   line-height: 1.8;
-}
-.pricing-card-featured .pricing-schedule {
-  color: #9b7a35;
 }
 .pricing-card h3 {
   margin-top: 28px;
@@ -1346,6 +1329,13 @@ svg {
   line-height: 1.15;
   letter-spacing: -2px;
 }
+.pricing-price > s {
+  color: #4b5c45;
+  font-family: Arial, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
 .pricing-price > span {
   color: #71806a;
   font-size: 0.875rem;
@@ -1379,9 +1369,6 @@ svg {
   border-radius: 50%;
   background: #548057;
   color: #fff;
-}
-.pricing-check-gold {
-  background: #b29245;
 }
 .pricing-features strong {
   color: var(--green);
@@ -1464,9 +1451,6 @@ svg {
   .pricing-card {
     padding: 25px 20px;
   }
-  .pricing-card-featured {
-    padding: 24px 19px;
-  }
   .pricing-card h3 {
     font-size: 1.4rem;
   }
@@ -1495,9 +1479,6 @@ svg {
   .pricing-card {
     padding: 30px;
   }
-  .pricing-card-featured {
-    padding: 29px;
-  }
   .pricing-card-top {
     min-height: 0;
     align-content: normal;
@@ -1522,9 +1503,6 @@ svg {
 @media (max-width: 390px) {
   .pricing-card {
     padding: 25px 21px;
-  }
-  .pricing-card-featured {
-    padding: 24px 20px;
   }
   .pricing-card-top {
     gap: 10px;
@@ -3160,7 +3138,10 @@ svg {
   background: #edf2e8;
   isolation: isolate;
 }
-.language-toggle button {
+.language-toggle a {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
   position: relative;
   width: 40px;
   min-height: 36px;
@@ -3171,7 +3152,7 @@ svg {
   color: var(--green);
   transition: color 0.2s;
 }
-.language-toggle button[aria-pressed="true"] {
+.language-toggle a[aria-current="page"] {
   color: #fff;
 }
 .language-toggle-slider {
