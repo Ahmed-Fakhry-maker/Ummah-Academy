@@ -883,6 +883,7 @@ svg {
 }
 .about-arch {
   position: relative;
+  isolation: isolate;
   min-height: 470px;
   border-radius: 180px 180px 6px 6px;
   overflow: hidden;
@@ -901,6 +902,7 @@ svg {
 }
 .about-ornament {
   position: absolute;
+  z-index: -1;
   width: 380px;
   height: 380px;
   bottom: -90px;
@@ -3256,13 +3258,15 @@ html[data-ambient-motion="paused"] .ornament-motion,
 .faq-section,
 .site-footer {
   position: relative;
+  /* Keep background ornaments above the section surface and below its content. */
+  isolation: isolate;
   /* Clip rotating decorations to the section that owns them. */
   overflow: clip;
 }
 .section-ornament,
 .footer-ornament {
   position: absolute;
-  z-index: 1;
+  z-index: -1;
   width: clamp(230px, 30vw, 420px);
   height: auto;
   aspect-ratio: 1;
