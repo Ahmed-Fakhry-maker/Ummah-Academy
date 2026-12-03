@@ -341,7 +341,6 @@ export default function App() {
                       key={program.id}
                     >
                       <div className="program-card-art">
-                        <Ornament className={`card-ornament card-ornament-${program.id}`} />
                         <div className="program-icon">
                           {program.id === "arabic" ? (
                             <span className="arabic-letter">ض</span>
