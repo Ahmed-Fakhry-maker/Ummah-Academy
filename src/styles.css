@@ -26,6 +26,10 @@ body {
   margin: 0;
   min-width: 280px;
 }
+#root {
+  /* Let decorations cross sections, while keeping the viewport edge cropped. */
+  overflow-x: clip;
+}
 button,
 input,
 select,
@@ -3201,6 +3205,8 @@ svg {
 .islamic-ornament {
   pointer-events: none;
   user-select: none;
+  /* The rotating points can extend beyond the SVG's unrotated view box. */
+  overflow: visible;
 }
 .ornament-motion {
   transform-box: view-box;
@@ -3250,19 +3256,21 @@ html[data-ambient-motion="paused"] .ornament-motion,
 .faq-section,
 .site-footer {
   position: relative;
-  isolation: isolate;
-  overflow: clip;
+  overflow: visible;
 }
 .section-ornament,
 .footer-ornament {
   position: absolute;
-  z-index: -1;
+  /* Share the page's backdrop, including adjacent sections and dark banners.
+     Difference blends each stroke locally: dark on light, light on dark. */
+  z-index: 1;
+  mix-blend-mode: difference;
   width: clamp(230px, 30vw, 420px);
   height: auto;
   aspect-ratio: 1;
   inset-inline-end: -85px;
   bottom: -70px;
-  color: var(--green);
+  color: #fff;
   opacity: 0.16;
 }
 .journey-section > .section-ornament {
