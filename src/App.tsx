@@ -435,7 +435,6 @@ export default function App() {
           className="journey-section section-space"
           aria-labelledby="journey-heading"
         >
-          <Ornament className="section-ornament" />
           <div className="container">
             <div className="center-heading">
               <span className="eyebrow">{t("بداية بسيطة، وأفق واسع")}</span>
