@@ -192,16 +192,6 @@ export default function App() {
                   {content.hero.pricingButton} <ChevronDown size={17} />
                 </a>
               </div>
-              <div className="hero-social">
-                <a
-                  className="text-button"
-                  href={FACEBOOK_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Facebook size={16} /> {content.facebook.hero}
-                </a>
-              </div>
               <div className="hero-highlights">
                 {content.hero.highlights.map((highlight) => (
                   <div key={highlight.label}>
@@ -674,9 +664,6 @@ export default function App() {
                 >
                   <BookOpen size={19} /> {content.trial.button}
                 </button>
-                <a href={FACEBOOK_URL} target="_blank" rel="noreferrer">
-                  <Facebook size={17} /> {content.facebook.hero}
-                </a>
               </div>
             </div>
           </div>
