@@ -1303,11 +1303,12 @@ svg {
 }
 .lesson-offer-label {
   padding: 2px 8px;
+  border: 1px solid #c7a35b;
   border-radius: 6px;
-  background: #e8efdf;
-  color: #355837;
+  background: #f4dfaa;
+  color: #624410;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 .pricing-lesson-offer {
