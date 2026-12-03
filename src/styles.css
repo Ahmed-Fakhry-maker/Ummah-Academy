@@ -3204,7 +3204,7 @@ svg {
   transform-origin: center;
   animation: ornament-turn var(--ornament-rotation-duration) linear infinite;
   animation-direction: var(--ornament-direction, normal);
-  animation-play-state: paused;
+  animation-play-state: running;
 }
 /* Assign direction by context so filtering cards keeps each motif's identity. */
 :is(.mini-ornament, .modal-ornament),
@@ -3225,8 +3225,10 @@ svg {
 .card-ornament-islamic {
   inset: auto auto -36px -48px;
 }
-html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .ornament-motion {
-  animation-play-state: running;
+/* Start rotating even before hydration; only explicit pause conditions stop motion. */
+html[data-ambient-motion="paused"] .ornament-motion,
+.islamic-ornament[data-visible="false"] .ornament-motion {
+  animation-play-state: paused;
 }
 @keyframes ornament-turn {
   to { transform: rotate(360deg); }
