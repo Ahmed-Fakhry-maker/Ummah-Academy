@@ -32,6 +32,7 @@ import type { BookingSelection } from "./components";
 import { FACEBOOK_URL } from "./data";
 import type { Audience, PricingPlan, Program } from "./data";
 import { LanguageToggle, useLanguage } from "./language";
+import { useAmbientMotion } from "./useAmbientMotion";
 
 const aboutIcons = [GraduationCap, Users, Clock3];
 const programIcons = {
@@ -57,6 +58,8 @@ export default function App() {
   const [duration, setDuration] = useState(30);
   const [frequency, setFrequency] = useState(8);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [motionPaused, setMotionPaused] = useState(false);
+  useAmbientMotion(motionPaused);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -93,7 +96,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main"> {t("انتقل إلى المحتوى")} </a>
       <div className="announcement">
-        <Sparkles size={14} />
+        <Ornament className="announcement-ornament" />
         <span>{content.trial.title}</span>
         <button onClick={() => book()}>{content.trial.button}</button>
       </div>
@@ -167,9 +170,7 @@ export default function App() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <span className="eyebrow hero-eyebrow">
-                <span className="mini-ornament" aria-hidden="true">
-                  ✧
-                </span>
+                <Ornament className="mini-ornament" />
                 {content.hero.eyebrow}
               </span>
               <h1 id="hero-heading">
@@ -294,6 +295,7 @@ export default function App() {
           id="programs"
           aria-labelledby="programs-heading"
         >
+          <Ornament className="section-ornament" />
           <div className="container">
             <div className="section-heading">
               <div>
@@ -434,6 +436,7 @@ export default function App() {
           className="journey-section section-space"
           aria-labelledby="journey-heading"
         >
+          <Ornament className="section-ornament" />
           <div className="container">
             <div className="center-heading">
               <span className="eyebrow">{t("بداية بسيطة، وأفق واسع")}</span>
@@ -471,6 +474,7 @@ export default function App() {
           id="pricing"
           aria-labelledby="plan-heading"
         >
+          <Ornament className="section-ornament" />
           <div className="container">
             <div className="section-heading pricing-heading">
               <div>
@@ -595,6 +599,7 @@ export default function App() {
           className="faq-section section-space"
           aria-labelledby="faq-heading"
         >
+          <Ornament className="section-ornament" />
           <div className="container faq-grid">
             <div>
               <span className="eyebrow">
@@ -680,6 +685,7 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
+        <Ornament className="footer-ornament" />
         <div className="container">
           <div className="footer-main">
             <div className="footer-brand">
@@ -727,6 +733,14 @@ export default function App() {
               {content.brand.english}
             </span>
             <a href="#top">{t("العودة إلى الأعلى")}</a>
+            <button
+              className="motion-toggle"
+              type="button"
+              aria-pressed={motionPaused}
+              onClick={() => setMotionPaused((value) => !value)}
+            >
+              {language === "ar" ? "إيقاف حركة الزخارف" : "Pause decorative motion"}
+            </button>
           </div>
         </div>
       </footer>

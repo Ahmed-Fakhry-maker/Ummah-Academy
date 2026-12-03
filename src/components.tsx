@@ -33,13 +33,26 @@ export function Brand({ light = false }: { light?: boolean; }) {
 }
 
 export function Ornament({ className = "" }: { className?: string; }) {
+  const ref = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const ornament = ref.current;
+    if (!ornament || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      ornament.dataset.visible = String(entry.isIntersecting);
+    });
+    observer.observe(ornament);
+    return () => observer.disconnect();
+  }, []);
   return (
     <svg
-      className={className}
+      ref={ref}
+      className={`islamic-ornament ${className}`}
       viewBox="0 0 100 100"
       fill="none"
       aria-hidden="true"
+      focusable="false"
     >
+      <g className="ornament-motion">
       <path
         d="m50 2 14 14h20v20l14 14-14 14v20H64L50 98 36 84H16V64L2 50l14-14V16h20L50 2Z"
         stroke="currentColor"
@@ -55,6 +68,7 @@ export function Ornament({ className = "" }: { className?: string; }) {
         stroke="currentColor"
         strokeWidth=".5"
       />
+      </g>
     </svg>
   );
 }
@@ -93,6 +107,7 @@ export function Modal({
       }}
     >
       <div className="modal-inner">
+        <Ornament className="modal-ornament" />
         <button
           type="button"
           className="icon-button modal-close"

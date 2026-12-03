@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "service",
+ "category": "Online Quran and Arabic lessons",
+ "primary": "Book a free trial",
+ "rounds": 3,
+ "start": "2026-12-03T19:23:29.007Z",
+ "by": "gate.mjs --start"
+}
