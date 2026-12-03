@@ -556,7 +556,7 @@ svg {
   color: #b7bc94;
   top: -26px;
   left: -36px;
-  opacity: 0.55;
+  opacity: 0.68;
 }
 .hero-notes {
   display: grid;
@@ -721,7 +721,7 @@ svg {
   left: -43px;
   top: -43px;
   color: #adbd9c;
-  opacity: 0.4;
+  opacity: 0.5;
 }
 .program-icon {
   height: 85px;
@@ -910,7 +910,7 @@ svg {
   bottom: -125px;
   left: -110px;
   color: #b6c7a3;
-  opacity: 0.55;
+  opacity: 0.65;
 }
 .about-calligraphy {
   font-family: var(--serif);
@@ -1639,7 +1639,7 @@ svg {
   width: 360px;
   height: 360px;
   color: #b9c498;
-  opacity: 0.07;
+  opacity: 0.11;
   z-index: -1;
 }
 .community-actions {
@@ -3233,7 +3233,7 @@ svg {
 .ornament-motion {
   transform-box: view-box;
   transform-origin: center;
-  animation: ornament-turn 180s linear infinite;
+  animation: ornament-turn 90s linear infinite;
   animation-play-state: paused;
 }
 html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .ornament-motion {
@@ -3269,7 +3269,7 @@ html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .orna
   inset-inline-end: -85px;
   top: 20px;
   color: var(--green);
-  opacity: 0.065;
+  opacity: 0.10;
 }
 .journey-section > .section-ornament,
 .faq-section > .section-ornament {
@@ -3281,7 +3281,7 @@ html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .orna
 .footer-ornament {
   top: auto;
   bottom: -80px;
-  opacity: 0.09;
+  opacity: 0.12;
 }
 .modal-inner {
   position: relative;
@@ -3296,7 +3296,7 @@ html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .orna
   inset-inline-end: -65px;
   top: -60px;
   color: var(--green);
-  opacity: 0.07;
+  opacity: 0.10;
 }
 .motion-toggle {
   min-height: 44px;
@@ -3315,7 +3315,7 @@ html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .orna
   flex-wrap: wrap;
 }
 @media (max-width: 600px) {
-  .section-ornament { opacity: 0.05; }
+  .section-ornament { opacity: 0.075; }
   .motion-toggle { max-width: 100%; white-space: normal; }
 }
 /* Shared frame glow for the site's cards and bordered panels. */
