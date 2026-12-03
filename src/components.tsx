@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { Check, CheckCheck, Copy, Facebook, Leaf, Send, X } from "lucide-react";
-import { FACEBOOK_URL } from "./data";
+import { FACEBOOK_URL, LESSON_PRICE, ORIGINAL_LESSON_PRICE } from "./data";
 import type { PricingPlan, PricingPlanId, ProgramId } from "./data";
 import { useLanguage } from "./language";
 import { originalContent } from "./content";
@@ -117,6 +117,17 @@ export type BookingSelection = {
   planId?: PricingPlanId;
 };
 
+export function LessonPrice() {
+  const { t } = useLanguage();
+  return (
+    <span className="lesson-offer">
+      <s><bdi dir="ltr">${ORIGINAL_LESSON_PRICE}</bdi></s>
+      <b><bdi dir="ltr">${LESSON_PRICE}</bdi></b>
+      <span className="lesson-offer-label">{t("لفترة محدودة")}</span>
+    </span>
+  );
+}
+
 export function PricingCard({
   plan,
   onBook,
@@ -164,8 +175,9 @@ export function PricingCard({
           <span className="pricing-check">
             <Check size={13} strokeWidth={2.8} />
           </span>
-          <span> {t("مدة الحصة:")} <strong>{plan.duration} {t("دقيقة")}</strong> (
-            <bdi dir="ltr">$4</bdi> {t("للحصة)")} </span>
+          <span> {t("مدة الحصة:")} <strong>{plan.duration} {t("دقيقة")}</strong>
+            <span className="pricing-lesson-offer"><LessonPrice /> {t("للحصة")}</span>
+          </span>
         </li>
         {plan.features.map((feature) => (
           <li key={feature.text}>

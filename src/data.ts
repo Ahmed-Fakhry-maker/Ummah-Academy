@@ -1,4 +1,6 @@
 export const FACEBOOK_URL = "https://www.facebook.com/share/1EC7QBZ72u/";
+export const LESSON_PRICE = 6;
+export const ORIGINAL_LESSON_PRICE = 8;
 
 export type ProgramId = "quran" | "ijazah" | "arabic" | "islamic";
 export type Audience = "all" | "children" | "adults";
@@ -24,7 +26,7 @@ export const pricingPlans: PricingPlan[] = [
     name: "باقة البداية",
     weeklySchedule: "حصة واحدة أسبوعياً",
     lessons: 4,
-    monthlyPrice: 16,
+    monthlyPrice: 4 * LESSON_PRICE,
     duration: 30,
     description: "مناسبة للجدول المزدحم والمراجعة الأسبوعية",
     features: [
@@ -38,7 +40,7 @@ export const pricingPlans: PricingPlan[] = [
     name: "الباقة المتوازنة",
     weeklySchedule: "حصتان أسبوعياً",
     lessons: 8,
-    monthlyPrice: 32,
+    monthlyPrice: 8 * LESSON_PRICE,
     duration: 30,
     description: "الخيار المثالي للتقدم المنتظم في الحفظ والتجويد",
     features: [
@@ -54,7 +56,7 @@ export const pricingPlans: PricingPlan[] = [
     name: "الباقة المكثفة",
     weeklySchedule: "3 حصص أسبوعياً",
     lessons: 12,
-    monthlyPrice: 48,
+    monthlyPrice: 12 * LESSON_PRICE,
     duration: 30,
     description: "لإنجاز أسرع في ختم القرآن وتعلم اللغة العربية",
     features: [
@@ -154,7 +156,7 @@ export const faqs = [
   {
     question: "ما مدة الحصص وكيف تُحدَّد تكلفة الباقة؟",
     answer:
-      "باقات الحصص ذات الـ30 دقيقة هي: 4 حصص مقابل 16 دولارًا، أو 8 حصص مقابل 32 دولارًا، أو 12 حصة مقابل 48 دولارًا شهريًا، بسعر 4 دولارات للحصة. ويمكن تخصيص خطة بحصص مدتها 45 أو 60 دقيقة، وتأكيد تكلفتها مع الأكاديمية قبل الاشتراك.",
+      "باقات الحصص ذات الـ30 دقيقة هي: 4 حصص مقابل 24 دولارًا، أو 8 حصص مقابل 48 دولارًا، أو 12 حصة مقابل 72 دولارًا شهريًا، بسعر 6 دولارات للحصة بدلًا من 8 دولارات لفترة محدودة. ويمكن تخصيص خطة بحصص مدتها 45 أو 60 دقيقة، وتأكيد تكلفتها مع الأكاديمية قبل الاشتراك.",
   },
   {
     question: "هل يمكن للأطفال الالتحاق بالأكاديمية؟",

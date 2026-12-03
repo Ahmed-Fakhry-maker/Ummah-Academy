@@ -32,7 +32,7 @@ export const originalContent = {
     highlights: [
       { value: "1 : 1", label: "حصص فردية مباشرة" },
       { value: "سند وإجازة", label: "إشراف وتجويد متقن" },
-      { value: "من $4", label: "أسعار شهرية مرنة" },
+      { value: "من $6", label: "أسعار شهرية مرنة" },
     ],
   },
   about: {

@@ -1295,6 +1295,30 @@ svg {
   margin-top: 9px;
   min-height: 63px;
 }
+.lesson-offer {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.lesson-offer s {
+  color: #717d68;
+  font-size: 0.8em;
+  text-decoration-thickness: 2px;
+}
+.lesson-offer-label {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e8efdf;
+  color: #355837;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pricing-lesson-offer {
+  display: block;
+  margin-top: 6px;
+}
 .pricing-price {
   display: flex;
   align-items: baseline;

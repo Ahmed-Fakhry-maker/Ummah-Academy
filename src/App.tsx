@@ -26,6 +26,7 @@ import {
   Modal,
   Ornament,
   PricingCard,
+  LessonPrice,
 } from "./components";
 import type { BookingSelection } from "./components";
 import { FACEBOOK_URL } from "./data";
@@ -201,9 +202,8 @@ export default function App() {
                 {content.hero.highlights.map((highlight) => (
                   <div key={highlight.label}>
                     <strong>
-                      {highlight.value === t("من $4") ? (
-                        <> {t("من")} <bdi dir="ltr">$4</bdi>
-                        </>
+                      {highlight.value === t("من $6") ? (
+                        <LessonPrice />
                       ) : (
                         highlight.value
                       )}

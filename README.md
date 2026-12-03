@@ -41,7 +41,7 @@ The supplied HTML ended during the Ijazah course card. The rebuild completes the
 
 Booking prepares an editable Arabic message in the browser. Visitors copy it and send it themselves through the supplied Facebook page. No request is sent automatically, no personal data is persisted, and no reservation is confirmed by the website. A production booking API can replace this handoff when the academy provides its service and delivery requirements.
 
-The pricing cards reproduce the user's reference screenshots: 4, 8, or 12 monthly 30-minute lessons for USD 16, 32, or 48, respectively (USD 4 per lesson). Each card includes its supplied features and opens a free-trial request with the correct package, price, lesson count, and duration. The balanced package is visually highlighted. No checkout or automatic paid subscription is created.
+The pricing cards offer 4, 8, or 12 monthly 30-minute lessons for USD 24, 48, or 72, respectively (USD 6 per lesson). The hero and each card show USD 8 struck through beside USD 6 and a limited-time label. Each card includes its supplied features and opens a free-trial request with the correct package, price, lesson count, and duration. The balanced package is visually highlighted. No checkout or automatic paid subscription is created.
 
 The expandable custom-plan builder retains the 30/45/60-minute duration options. Prices for 45- and 60-minute lessons are confirmed separately with the academy; they are not extrapolated from the 30-minute packages. A selected package's trial request keeps its duration fixed at 30 minutes.
 
