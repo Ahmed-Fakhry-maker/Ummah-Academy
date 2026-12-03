@@ -387,6 +387,7 @@ export default function App() {
 
         <section
           className="about-section section-space"
+          data-ornament-region
           id="about"
           aria-labelledby="about-heading"
         >
@@ -469,6 +470,7 @@ export default function App() {
 
         <section
           className="plan-section section-space"
+          data-ornament-region
           id="pricing"
           aria-labelledby="plan-heading"
         >
@@ -659,7 +661,7 @@ export default function App() {
           aria-labelledby="community-heading"
         >
           <div className="container">
-            <div className="community-banner">
+            <div className="community-banner" data-ornament-region>
               <div>
                 <span className="eyebrow">{navigation[3].label}</span>
                 <h2 id="community-heading">{content.brand.arabic}</h2>
@@ -681,7 +683,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="site-footer">
+      <footer className="site-footer" data-ornament-region>
         <Ornament className="footer-ornament" />
         <div className="container">
           <div className="footer-main">

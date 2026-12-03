@@ -3261,17 +3261,25 @@ html[data-ambient-motion="paused"] .ornament-motion,
 .section-ornament,
 .footer-ornament {
   position: absolute;
-  /* Share the page's backdrop, including adjacent sections and dark banners.
-     Difference blends each stroke locally: dark on light, light on dark. */
+  /* Explicit SVG clips give each surface its own ink, including rounded banners. */
   z-index: 1;
-  mix-blend-mode: difference;
   width: clamp(230px, 30vw, 420px);
   height: auto;
   aspect-ratio: 1;
   inset-inline-end: -85px;
   bottom: -70px;
-  color: #fff;
-  opacity: 0.16;
+  color: var(--green);
+  opacity: 0.28;
+}
+.about-section,
+.plan-section {
+  --ornament-region-color: #77935c;
+}
+.community-banner {
+  --ornament-region-color: #dfc494;
+}
+.site-footer {
+  --ornament-region-color: #9a753a;
 }
 .journey-section > .section-ornament {
   inset-inline-end: auto;
@@ -3294,7 +3302,7 @@ html[data-ambient-motion="paused"] .ornament-motion,
   inset-inline-start: -120px;
   top: -65px;
   bottom: auto;
-  opacity: 0.18;
+  opacity: 0.28;
 }
 .modal-inner {
   position: relative;
@@ -3328,7 +3336,7 @@ html[data-ambient-motion="paused"] .ornament-motion,
   flex-wrap: wrap;
 }
 @media (max-width: 600px) {
-  .section-ornament { opacity: 0.12; }
+  .section-ornament { opacity: 0.24; }
   .motion-toggle { max-width: 100%; white-space: normal; }
 }
 /* Shared frame glow for the site's cards and bordered panels. */
