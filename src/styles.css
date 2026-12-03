@@ -1404,6 +1404,7 @@ svg {
 }
 .custom-plan .plan-grid {
   padding-block: 20px 33px;
+  padding-inline: clamp(20px, 3vw, 40px);
 }
 .booking-package {
   display: grid;
