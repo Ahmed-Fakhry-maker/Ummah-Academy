@@ -27,7 +27,7 @@ body {
   min-width: 280px;
 }
 #root {
-  /* Let decorations cross sections, while keeping the viewport edge cropped. */
+  /* Keep decorative overflow within the viewport. */
   overflow-x: clip;
 }
 button,
@@ -3256,12 +3256,12 @@ html[data-ambient-motion="paused"] .ornament-motion,
 .faq-section,
 .site-footer {
   position: relative;
-  overflow: visible;
+  /* Clip rotating decorations to the section that owns them. */
+  overflow: clip;
 }
 .section-ornament,
 .footer-ornament {
   position: absolute;
-  /* Explicit SVG clips give each surface its own ink, including rounded banners. */
   z-index: 1;
   width: clamp(230px, 30vw, 420px);
   height: auto;
@@ -3270,16 +3270,6 @@ html[data-ambient-motion="paused"] .ornament-motion,
   bottom: -70px;
   color: var(--green);
   opacity: 0.28;
-}
-.about-section,
-.plan-section {
-  --ornament-region-color: #77935c;
-}
-.community-banner {
-  --ornament-region-color: #dfc494;
-}
-.site-footer {
-  --ornament-region-color: #9a753a;
 }
 .journey-section > .section-ornament {
   inset-inline-end: auto;

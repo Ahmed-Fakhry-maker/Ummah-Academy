@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { Check, CheckCheck, Copy, Facebook, Leaf, Send, X } from "lucide-react";
 import { FACEBOOK_URL, LESSON_PRICE, ORIGINAL_LESSON_PRICE } from "./data";
@@ -34,57 +34,6 @@ export function Brand({ light = false }: { light?: boolean; }) {
 
 export function Ornament({ className = "" }: { className?: string; }) {
   const ref = useRef<SVGSVGElement>(null);
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const [regions, setRegions] = useState<{
-    x: number; y: number; width: number; height: number; radius: number; color: string;
-  }[]>([]);
-  const crossesRegions = /(?:^|\s)(?:section|footer)-ornament(?:\s|$)/.test(className);
-
-  useEffect(() => {
-    const ornament = ref.current;
-    if (!ornament || !crossesRegions) return;
-    const surfaces = [...document.querySelectorAll<HTMLElement>("[data-ornament-region]")];
-    let frame = 0;
-    function measure() {
-      if (!ornament) return;
-      const bounds = ornament.getBoundingClientRect();
-      if (!bounds.width) return;
-      const scale = 100 / bounds.width;
-      const next = surfaces.flatMap((surface) => {
-        const box = surface.getBoundingClientRect();
-        // Include the rotating points outside the unrotated SVG viewport.
-        const margin = bounds.width * 0.25;
-        if (box.right < bounds.left - margin || box.left > bounds.right + margin ||
-            box.bottom < bounds.top - margin || box.top > bounds.bottom + margin) return [];
-        const style = getComputedStyle(surface);
-        return [{
-          x: (box.left - bounds.left) * scale,
-          y: (box.top - bounds.top) * scale,
-          width: box.width * scale,
-          height: box.height * scale,
-          radius: (parseFloat(style.borderTopLeftRadius) || 0) * scale,
-          color: style.getPropertyValue("--ornament-region-color").trim(),
-        }];
-      });
-      setRegions(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
-    }
-    function scheduleMeasure() {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    }
-    const observer = new ResizeObserver(scheduleMeasure);
-    // Root height changes include accordion, font, language and filter changes.
-    for (const element of [ornament, document.getElementById("root"), ...surfaces]) {
-      if (element) observer.observe(element);
-    }
-    window.addEventListener("resize", scheduleMeasure);
-    measure();
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", scheduleMeasure);
-      cancelAnimationFrame(frame);
-    };
-  }, [crossesRegions]);
   useEffect(() => {
     const ornament = ref.current;
     if (!ornament || !("IntersectionObserver" in window)) return;
@@ -103,8 +52,7 @@ export function Ornament({ className = "" }: { className?: string; }) {
       aria-hidden="true"
       focusable="false"
     >
-      <defs>
-      <g id={`${id}-shape`} className="ornament-motion">
+      <g className="ornament-motion">
       <path
         d="m50 2 14 14h20v20l14 14-14 14v20H64L50 98 36 84H16V64L2 50l14-14V16h20L50 2Z"
         stroke="currentColor"
@@ -121,19 +69,6 @@ export function Ornament({ className = "" }: { className?: string; }) {
         strokeWidth=".5"
       />
       </g>
-      {regions.map((region, index) => (
-        <clipPath key={index} id={`${id}-region-${index}`} clipPathUnits="userSpaceOnUse">
-          <rect x={region.x} y={region.y} width={region.width} height={region.height} rx={region.radius} />
-        </clipPath>
-      ))}
-      </defs>
-      <use href={`#${id}-shape`} />
-      {/* Clip the shared rotating geometry in page space, never rotate the color boundaries. */}
-      {regions.map((region, index) => (
-        <g key={index} clipPath={`url(#${id}-region-${index})`} style={{ color: region.color }}>
-          <use href={`#${id}-shape`} />
-        </g>
-      ))}
     </svg>
   );
 }
