@@ -1372,7 +1372,8 @@ svg {
   margin-top: 33px;
   padding: 8px clamp(20px, 3vw, 40px);
   border: 1px solid #d8e2cd;
-  border-radius: 16px;
+  border-radius: 24px;
+  overflow: hidden;
 }
 .custom-plan > summary {
   display: flex;
