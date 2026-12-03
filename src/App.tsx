@@ -33,6 +33,7 @@ import { FACEBOOK_URL } from "./data";
 import type { Audience, PricingPlan, Program } from "./data";
 import { LanguageToggle, useLanguage } from "./language";
 import { useAmbientMotion } from "./useAmbientMotion";
+import { NoorChat } from "./NoorChat";
 
 const aboutIcons = [GraduationCap, Users, Clock3];
 const programIcons = {
@@ -741,6 +742,7 @@ export default function App() {
         </div>
       </footer>
 
+      <NoorChat key={language} onBook={(program) => book(program)} />
       {detail && (
         <Modal title={detail.title} onClose={() => setDetail(null)}>
           <p className="modal-intro">{detail.description}</p>

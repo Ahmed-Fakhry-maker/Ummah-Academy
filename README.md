@@ -2,6 +2,14 @@
 
 A responsive, Arabic-first academy website built with React 19, TypeScript, and Vite. Includes local fonts, RTL layouts, program filtering and details, monthly pricing cards, a custom study-plan builder, accessible dialogs, FAQs, and a Facebook booking handoff.
 
+## Noor chatbot
+
+Noor is the academy's Arabic/English browser-based guide, opened with **Ask Noor / اسأل نور**. It answers course, pricing, teacher, children, scheduling and free-trial questions from existing site content, offers course buttons, and opens the existing booking form with the selected course. Visitors can also contact the team on Facebook. Unknown questions receive an explicit fallback.
+
+This is a local, rule-based chatbot, without a generative AI service or API key. Chat messages stay in React memory, survive closing/reopening the panel, and clear on reset, reload or language navigation. No messages are sent or stored remotely. Booking still requires the visitor to review and send their request themselves.
+
+`src/NoorChat.tsx` contains the accessible chat panel; `src/noor.ts` contains question routing and answers; `src/noor.css` contains responsive styles. Run `node scripts/test-noor.mjs` to verify bilingual routing and pricing.
+
 ## Development
 
 ```sh
