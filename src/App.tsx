@@ -656,12 +656,14 @@ export default function App() {
                 <p>{content.hero.subjects}</p>
               </div>
               <div className="community-actions">
-                <button
+                <a
                   className="button button-gold button-large"
-                  onClick={() => book()}
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <BookOpen size={19} /> {content.trial.button}
-                </button>
+                  <Facebook size={19} aria-hidden="true" /> {content.facebook.mobile}
+                </a>
               </div>
             </div>
           </div>

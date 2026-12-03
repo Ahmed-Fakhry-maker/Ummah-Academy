@@ -1639,14 +1639,14 @@ svg {
   align-items: center;
   gap: 19px;
 }
-.community-actions > a {
+.community-actions > a:not(.button) {
   display: flex;
   align-items: center;
   gap: 7px;
   font-size: 0.6875rem;
   color: #c5d0bd;
 }
-.community-actions > a:hover {
+.community-actions > a:not(.button):hover {
   color: white;
 }
 .site-footer {
@@ -2560,7 +2560,7 @@ svg {
   .community-actions .button {
     font-size: 0.8125rem;
   }
-  .community-actions > a {
+  .community-actions > a:not(.button) {
     font-size: 0.625rem;
   }
   .site-footer {
@@ -2804,7 +2804,7 @@ svg {
 .builder-note,
 .faq-grid > div > p,
 .community-banner p,
-.community-actions > a,
+.community-actions > a:not(.button),
 .footer-brand > p,
 .footer-main nav a,
 .footer-main nav button,
@@ -2934,7 +2934,7 @@ svg {
   .plan-small-note {
     line-height: 1.9;
   }
-  .community-actions > a {
+  .community-actions > a:not(.button) {
     font-size: 0.75rem;
   }
   .request-actions .button {
