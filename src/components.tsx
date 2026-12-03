@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { Check, CheckCheck, Copy, Leaf, MessageCircle, Send, X } from "lucide-react";
-import { MESSENGER_URL, LESSON_PRICE, ORIGINAL_LESSON_PRICE } from "./data";
+import { Check, CheckCheck, Copy, Facebook, Leaf, MessageCircle, Send, X } from "lucide-react";
+import { FACEBOOK_URL, MESSENGER_URL, LESSON_PRICE, ORIGINAL_LESSON_PRICE } from "./data";
 import type { PricingPlan, PricingPlanId, ProgramId } from "./data";
 import { useLanguage } from "./language";
 import { originalContent } from "./content";
@@ -313,16 +313,28 @@ export function BookingModal({
               onClick={() => { void copyRequest(); }}
             >
               <MessageCircle size={18} /> {t("نسخ الطلب وفتح ماسنجر")} </a>
+            <a
+              className="button button-outline"
+              href={FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => { void copyRequest(); }}
+            >
+              <Facebook size={18} /> {t("نسخ الطلب وفتح صفحة فيسبوك")}
+            </a>
             <button className="button button-outline" onClick={copyRequest}>
               {copied ? <Check size={18} /> : <Copy size={18} />}
               {copied ? t("تم نسخ الطلب") : t("نسخ الطلب")}
             </button>
           </div>
+          <p className="form-note">
+            {t("إذا لم يفتح ماسنجر، افتح صفحة فيسبوك واضغط «مراسلة»، ثم الصق طلبك وأرسله. يمكنك أيضًا متابعة الصفحة والتفاعل مع منشوراتها.")}
+          </p>
           <p className="form-note" role="status">
             {copyError
-              ? t("تعذّر النسخ التلقائي. حدّد نص الطلب وانسخه يدويًا من المربع أعلاه، ثم الصقه وأرسله في ماسنجر.")
+              ? t("تعذّر النسخ التلقائي. حدّد نص الطلب وانسخه يدويًا من المربع أعلاه، ثم الصقه وأرسله في محادثة الأكاديمية.")
               : copied
-                ? t("تم نسخ الطلب. الصقه وأرسله في محادثة الأكاديمية على ماسنجر لإكمال طلبك.")
+                ? t("تم نسخ الطلب. الصقه وأرسله في محادثة الأكاديمية لإكمال طلبك.")
                 : t("لم يتم إرسال بياناتك تلقائيًا. أرسل النص إلى الأكاديمية لإكمال الطلب.")}
           </p>
           <button
@@ -405,7 +417,7 @@ export function BookingModal({
             </div>
             <button type="submit" className="button button-primary full-width">
               <Send size={18} /> {t("تجهيز طلب الحصة المجانية")} </button>
-            <p className="form-note"> {t("ستراجع طلبك، ثم تفتح محادثة الأكاديمية على ماسنجر للصقه وإرساله وتأكيد الموعد.")} </p>
+            <p className="form-note"> {t("ستراجع طلبك، ثم تختار ماسنجر أو صفحة فيسبوك للصقه وإرساله وتأكيد الموعد.")} </p>
           </form>
         </>
       )}
