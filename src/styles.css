@@ -13,6 +13,7 @@
   --muted: #69766e;
   --line: #e2e7de;
   --serif: "Amiri", serif;
+  --ornament-rotation-duration: 40s;
 }
 * {
   box-sizing: border-box;
@@ -548,15 +549,6 @@ svg {
   font-size: 0.6875rem;
   color: #eee5c9c9;
   margin-top: 9px;
-}
-.hero-ornament {
-  position: absolute;
-  width: 147px;
-  height: 147px;
-  color: #b7bc94;
-  top: -32px;
-  right: -24px;
-  opacity: 0.85;
 }
 .hero-notes {
   display: grid;
@@ -1632,16 +1624,6 @@ svg {
   color: #bac8b6;
   margin-top: 15px;
 }
-.community-ornament {
-  position: absolute;
-  inset-inline-start: 34%;
-  bottom: -90px;
-  width: 360px;
-  height: 360px;
-  color: #b9c498;
-  opacity: 0.18;
-  z-index: -1;
-}
 .community-actions {
   display: flex;
   flex-direction: column;
@@ -2271,12 +2253,6 @@ svg {
   .arch-photo {
     height: 365px;
   }
-  .hero-ornament {
-    width: 120px;
-    height: 120px;
-    right: -12px;
-    top: -15px;
-  }
   .floating-note strong {
     font-size: 0.6875rem;
   }
@@ -2577,13 +2553,6 @@ svg {
   }
   .community-actions > a {
     font-size: 0.625rem;
-  }
-  .community-ornament {
-    inset-inline-start: -30px;
-    top: auto;
-    bottom: -60px;
-    width: 300px;
-    height: 300px;
   }
   .site-footer {
     padding-top: 35px;
@@ -3233,12 +3202,12 @@ svg {
 .ornament-motion {
   transform-box: view-box;
   transform-origin: center;
-  animation: ornament-turn 40s linear infinite;
+  animation: ornament-turn var(--ornament-rotation-duration) linear infinite;
   animation-direction: var(--ornament-direction, normal);
   animation-play-state: paused;
 }
 /* Assign direction by context so filtering cards keeps each motif's identity. */
-:is(.mini-ornament, .hero-ornament, .community-ornament, .modal-ornament),
+:is(.mini-ornament, .modal-ornament),
 :is(.journey-section, .faq-section) > .section-ornament,
 :is(.program-ijazah, .program-islamic) .card-ornament {
   --ornament-direction: reverse;
