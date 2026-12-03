@@ -554,8 +554,8 @@ svg {
   width: 147px;
   height: 147px;
   color: #b7bc94;
-  top: -26px;
-  left: -36px;
+  top: -32px;
+  right: -24px;
   opacity: 0.85;
 }
 .hero-notes {
@@ -907,8 +907,8 @@ svg {
   position: absolute;
   width: 380px;
   height: 380px;
-  bottom: -125px;
-  left: -110px;
+  bottom: -90px;
+  right: -100px;
   color: #b6c7a3;
   opacity: 0.8;
 }
@@ -1634,8 +1634,8 @@ svg {
 }
 .community-ornament {
   position: absolute;
-  left: 26%;
-  top: -35px;
+  inset-inline-start: 34%;
+  bottom: -90px;
   width: 360px;
   height: 360px;
   color: #b9c498;
@@ -2274,7 +2274,7 @@ svg {
   .hero-ornament {
     width: 120px;
     height: 120px;
-    left: -15px;
+    right: -12px;
     top: -15px;
   }
   .floating-note strong {
@@ -2579,7 +2579,7 @@ svg {
     font-size: 0.625rem;
   }
   .community-ornament {
-    left: -30px;
+    inset-inline-start: -30px;
     top: auto;
     bottom: -60px;
     width: 300px;
@@ -3234,7 +3234,30 @@ svg {
   transform-box: view-box;
   transform-origin: center;
   animation: ornament-turn 40s linear infinite;
+  animation-direction: var(--ornament-direction, normal);
   animation-play-state: paused;
+}
+/* Assign direction by context so filtering cards keeps each motif's identity. */
+:is(.mini-ornament, .hero-ornament, .community-ornament, .modal-ornament),
+:is(.journey-section, .faq-section) > .section-ornament,
+:is(.program-ijazah, .program-islamic) .card-ornament {
+  --ornament-direction: reverse;
+}
+.program-ijazah .card-ornament {
+  left: auto;
+  right: -34px;
+  top: -58px;
+}
+.program-arabic .card-ornament {
+  left: auto;
+  right: -48px;
+  top: auto;
+  bottom: -65px;
+}
+.program-islamic .card-ornament {
+  top: auto;
+  bottom: -38px;
+  left: -62px;
 }
 html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .ornament-motion {
   animation-play-state: running;
@@ -3267,20 +3290,31 @@ html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .orna
   height: auto;
   aspect-ratio: 1;
   inset-inline-end: -85px;
-  top: 20px;
+  bottom: -70px;
   color: var(--green);
   opacity: 0.16;
 }
-.journey-section > .section-ornament,
-.faq-section > .section-ornament {
+.journey-section > .section-ornament {
   inset-inline-end: auto;
-  inset-inline-start: -90px;
-  top: auto;
-  bottom: -65px;
+  inset-inline-start: -75px;
+  top: -50px;
+  bottom: auto;
+}
+.plan-section > .section-ornament {
+  inset-inline-end: auto;
+  inset-inline-start: -130px;
+  top: 36px;
+  bottom: auto;
+}
+.faq-section > .section-ornament {
+  inset-inline-end: -100px;
+  bottom: -100px;
 }
 .footer-ornament {
-  top: auto;
-  bottom: -80px;
+  inset-inline-end: auto;
+  inset-inline-start: -120px;
+  top: -65px;
+  bottom: auto;
   opacity: 0.18;
 }
 .modal-inner {
@@ -3293,8 +3327,8 @@ html[data-ambient-motion="running"] .islamic-ornament[data-visible="true"] .orna
   z-index: -1;
   width: 190px;
   height: 190px;
-  inset-inline-end: -65px;
-  top: -60px;
+  inset-inline-start: -65px;
+  bottom: -70px;
   color: var(--green);
   opacity: 0.14;
 }
