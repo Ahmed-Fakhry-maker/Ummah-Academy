@@ -1300,10 +1300,12 @@ svg {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0.5em;
+  font-size: 1.25rem;
 }
 .lesson-offer s {
-  color: #717d68;
-  font-size: 0.8em;
+  color: #4b5c45;
+  font-size: 1em;
+  font-weight: 700;
   text-decoration-thickness: 2px;
 }
 .lesson-offer-label {
