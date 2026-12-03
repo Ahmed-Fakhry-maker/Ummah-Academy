@@ -1370,14 +1370,16 @@ svg {
 }
 .custom-plan {
   margin-top: 33px;
-  border-block: 1px solid #d8e2cd;
+  padding: 8px clamp(20px, 3vw, 40px);
+  border: 1px solid #d8e2cd;
+  border-radius: 16px;
 }
 .custom-plan > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 21px 2px;
+  padding: 21px 0;
   list-style: none;
   cursor: pointer;
   font-size: 0.9375rem;
@@ -1404,7 +1406,6 @@ svg {
 }
 .custom-plan .plan-grid {
   padding-block: 20px 33px;
-  padding-inline: clamp(20px, 3vw, 40px);
 }
 .booking-package {
   display: grid;
