@@ -47,7 +47,7 @@ The supplied HTML ended during the Ijazah course card. The rebuild completes the
 
 ## Booking and pricing
 
-Booking prepares an editable Arabic message in the browser. Visitors copy it and send it themselves through the supplied Facebook page. No request is sent automatically, no personal data is persisted, and no reservation is confirmed by the website. A production booking API can replace this handoff when the academy provides its service and delivery requirements.
+Booking prepares an Arabic or English message in the browser, with an option to edit the form details. The final **Copy request and open Messenger** action copies the message and opens `https://m.me/61556695183429`, using the page ID resolved from the academy's supplied Facebook share link. Visitors paste and send the request in that conversation. Messenger handles app opening or its web/login fallback. A separate copy button and selectable message remain available if clipboard access fails. No request is sent automatically, no personal data is persisted, and no reservation is confirmed by the website.
 
 The pricing cards offer 4, 8, or 12 monthly 30-minute lessons for USD 24, 48, or 72, respectively (USD 6 per lesson). The hero and each card show USD 8 struck through beside USD 6 and a limited-time label. Each card includes its supplied features and opens a free-trial request with the correct package, price, lesson count, and duration. The balanced package is visually highlighted. No checkout or automatic paid subscription is created.
 
@@ -55,4 +55,4 @@ The expandable custom-plan builder retains the 30/45/60-minute duration options.
 
 ## Deployment
 
-`npm run build` produces a static `dist/` folder suitable for a static host. `.openai/hosting.json` contains the private Sites deployment configuration. The photo, icon, and fonts are hosted with the site; the only external visitor navigation is the supplied Facebook page.
+`npm run build` produces a static `dist/` folder suitable for a static host. `.openai/hosting.json` contains the private Sites deployment configuration. The photo, icon, and fonts are hosted with the site; external visitor navigation leads to the academy's Facebook page or Messenger conversation.

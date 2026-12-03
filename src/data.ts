@@ -1,4 +1,6 @@
 export const FACEBOOK_URL = "https://www.facebook.com/share/1EC7QBZ72u/";
+// Page ID resolved from the academy's supplied Facebook share link.
+export const MESSENGER_URL = "https://m.me/61556695183429";
 export const LESSON_PRICE = 6;
 export const ORIGINAL_LESSON_PRICE = 8;
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { Check, CheckCheck, Copy, Facebook, Leaf, Send, X } from "lucide-react";
-import { FACEBOOK_URL, LESSON_PRICE, ORIGINAL_LESSON_PRICE } from "./data";
+import { Check, CheckCheck, Copy, Leaf, MessageCircle, Send, X } from "lucide-react";
+import { MESSENGER_URL, LESSON_PRICE, ORIGINAL_LESSON_PRICE } from "./data";
 import type { PricingPlan, PricingPlanId, ProgramId } from "./data";
 import { useLanguage } from "./language";
 import { originalContent } from "./content";
@@ -274,6 +274,8 @@ export function BookingModal({
     );
   }
   async function copyRequest() {
+    setCopied(false);
+    setCopyError(false);
     try {
       await navigator.clipboard.writeText(request);
       setCopied(true);
@@ -292,7 +294,7 @@ export function BookingModal({
           <div className="success-icon">
             <CheckCheck size={28} />
           </div>
-          <p> {t("انسخ طلبك وأرسله في رسالة إلى صفحة الأكاديمية على فيسبوك. سيتأكد حجزك بعد الاتفاق مع فريق الأكاديمية على الموعد.")} </p>
+          <p> {t("اضغط على «نسخ الطلب وفتح ماسنجر»، ثم الصق طلبك وأرسله في محادثة الأكاديمية. سيتأكد حجزك بعد الاتفاق مع الفريق على الموعد.")} </p>
           <label htmlFor="request-message">{t("نص الطلب")}</label>
           <textarea
             id="request-message"
@@ -303,22 +305,25 @@ export function BookingModal({
             onFocus={(event) => event.target.select()}
           />
           <div className="request-actions">
-            <button className="button button-primary" onClick={copyRequest}>
+            <a
+              className="button button-primary"
+              href={MESSENGER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => { void copyRequest(); }}
+            >
+              <MessageCircle size={18} /> {t("نسخ الطلب وفتح ماسنجر")} </a>
+            <button className="button button-outline" onClick={copyRequest}>
               {copied ? <Check size={18} /> : <Copy size={18} />}
               {copied ? t("تم نسخ الطلب") : t("نسخ الطلب")}
             </button>
-            <a
-              className="button button-outline"
-              href={FACEBOOK_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Facebook size={18} /> {t("فتح صفحة الأكاديمية")} </a>
           </div>
           <p className="form-note" role="status">
             {copyError
-              ? t("يمكنك تحديد نص الطلب ونسخه يدويًا من المربع أعلاه.")
-              : t("لم يتم إرسال بياناتك تلقائيًا. أرسل النص إلى الأكاديمية لإكمال الطلب.")}
+              ? t("تعذّر النسخ التلقائي. حدّد نص الطلب وانسخه يدويًا من المربع أعلاه، ثم الصقه وأرسله في ماسنجر.")
+              : copied
+                ? t("تم نسخ الطلب. الصقه وأرسله في محادثة الأكاديمية على ماسنجر لإكمال طلبك.")
+                : t("لم يتم إرسال بياناتك تلقائيًا. أرسل النص إلى الأكاديمية لإكمال الطلب.")}
           </p>
           <button
             className="text-button"
@@ -400,7 +405,7 @@ export function BookingModal({
             </div>
             <button type="submit" className="button button-primary full-width">
               <Send size={18} /> {t("تجهيز طلب الحصة المجانية")} </button>
-            <p className="form-note"> {t("ستراجع طلبك ثم تنسخه وترسله إلى صفحتنا على فيسبوك لتأكيد الموعد.")} </p>
+            <p className="form-note"> {t("ستراجع طلبك، ثم تفتح محادثة الأكاديمية على ماسنجر للصقه وإرساله وتأكيد الموعد.")} </p>
           </form>
         </>
       )}
