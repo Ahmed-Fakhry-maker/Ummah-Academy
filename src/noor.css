@@ -1,5 +1,6 @@
-.noor-widget { position: fixed; inset-inline-end: max(22px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 80; font-size: 14px; }
-.noor-launcher { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 21px; margin-inline-start: auto; background: var(--green); color: #fff; border: 1px solid #52766a; border-radius: 30px; box-shadow: 0 5px 22px #123d3226; font-weight: 600; transition: background .2s, transform .2s; }
+:root { --noor-launcher-height: 54px; --noor-bottom-offset: max(20px, env(safe-area-inset-bottom)); }
+.noor-widget { position: fixed; inset-inline-end: max(22px, env(safe-area-inset-right)); bottom: var(--noor-bottom-offset); z-index: 80; font-size: 14px; }
+.noor-launcher { display: flex; align-items: center; gap: 10px; min-height: var(--noor-launcher-height); padding: 12px 21px; margin-inline-start: auto; background: var(--green); color: #fff; border: 1px solid #52766a; border-radius: 30px; box-shadow: 0 5px 22px #123d3226; font-weight: 600; transition: background .2s, transform .2s; }
 .noor-launcher:hover { background: var(--green-dark); transform: translateY(-2px); }
 .noor-launcher:active { transform: translateY(0); }
 .noor-panel { width: min(400px, calc(100vw - 32px)); height: min(650px, calc(100dvh - 110px)); margin-bottom: 12px; display: flex; flex-direction: column; overflow: hidden; background: #fcfcf8; border: 1px solid #d7dfd4; border-radius: 18px; box-shadow: 0 16px 65px #123d3230; }
@@ -31,5 +32,5 @@
 .noor-form button:disabled { opacity: .4; }
 .noor-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .noor-widget :focus-visible { outline-offset: 2px; }
-@media (max-width: 600px) { .noor-widget { inset-inline-end: 12px; bottom: max(12px, env(safe-area-inset-bottom)); } .noor-panel { width: calc(100vw - 24px); height: min(650px, calc(100dvh - 94px)); margin-bottom: 8px; } .noor-launcher { min-height: 48px; padding: 10px 16px; font-size: 12px; } .noor-header { padding: 10px 12px; } }
+@media (max-width: 600px) { :root { --noor-launcher-height: 48px; --noor-bottom-offset: max(12px, env(safe-area-inset-bottom)); } .noor-widget { inset-inline-end: 12px; } .noor-panel { width: calc(100vw - 24px); height: min(650px, calc(100dvh - 94px)); margin-bottom: 8px; } .noor-launcher { padding: 10px 16px; font-size: 12px; } .noor-header { padding: 10px 12px; } }
 @media (prefers-reduced-motion: reduce) { .noor-widget * { transition: none; } .noor-launcher:hover { transform: none; } }

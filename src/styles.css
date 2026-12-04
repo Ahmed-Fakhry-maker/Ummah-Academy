@@ -3328,6 +3328,8 @@ html[data-ambient-motion="paused"] .ornament-motion,
 }
 .footer-bottom {
   flex-wrap: wrap;
+  /* Let the last footer controls scroll clear of the fixed chat launcher. */
+  padding-block-end: calc(var(--noor-launcher-height) + var(--noor-bottom-offset) + 12px);
 }
 @media (max-width: 600px) {
   .section-ornament { opacity: 0.24; }
