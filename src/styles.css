@@ -2444,7 +2444,7 @@ svg {
     display: none;
   }
   .journey-step {
-    text-align: right;
+    text-align: start;
     display: grid;
     grid-template-columns: 56px 1fr;
     gap: 0 18px;
@@ -3167,7 +3167,6 @@ svg {
   text-align: left;
 }
 .faq-item h3 button,
-.journey-step,
 .booking-form label,
 .request-ready > label {
   text-align: start;
